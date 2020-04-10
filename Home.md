@@ -6,4 +6,4 @@ Here we want to give you a guide to start modeling behavior with VAME as well as
 
 * Quick guide to variational autoencoder
 
-* [Deep Latent Variable Models: Unravel Hidden Structures](https://towardsdatascience.com/deep-latent-variable-models-unravel-hidden-structures-a5df0fd32ae2)
+* [What are deep latent variable models?](https://towardsdatascience.com/deep-latent-variable-models-unravel-hidden-structures-a5df0fd32ae2)
