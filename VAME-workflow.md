@@ -11,10 +11,10 @@ like a treadmill where your animals are headfixed your postural coordinates a im
 Once you have your data ready you can begin your journey. 
 
 ***
-### Step 1: vame.init_new_project()
+### Step 1: `vame.init_new_project()`
 VAME starts by initializing  a new project. This will create your a folder with your project name + the current date. Within this folder four subfolder gets created and a _config.yaml_ file. 
 
-`config = vame.init_new_project(project='Your-VAME-Project', videos=['/directory/to/your/video-1','/directory/to/your/video-2','...'], working_directory='/YOUR/WORKING/DIRECTORY/')`
+`config = vame.init_new_project(project='Your-VAME-Project', videos=['/directory/to/your/video-1','/directory/to/your/video-2','...'], working_directory='/YOUR/WORKING/DIRECTORY/', videotype='.mp4')`
 
 Once you created your project you can easily find your your config file by specifying the path to it
 `config = '/YOUR/WORKING/DIRECTORY/Your-VAME-Project-Apr30-2020/config.yaml'`
