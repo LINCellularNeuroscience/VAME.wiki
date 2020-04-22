@@ -1,27 +1,27 @@
 ## Workflow
 ![workflow](https://github.com/LINCellularNeuroscience/VAME/blob/master/Images/workflow.png)
 
-The VAME workflow consists of 5 Steps. In this page we will walk you through all of them.
+The VAME workflow consists of 5 Steps. In this page we will walk you through them.
 
 To start a VAME project you need to have your behavior and pose estimation data ready. In this beta version
 of VAME it is required that your pose estimation data is a priori egocentrically aligned which means
 that your postural (x,y)-coordinate move within the egocentric coordinates of the animal and not through the
 global coordinate space which the animal is exploring (Open-Field case). If you are using a restrained setup
-like a treadmill where your animals are headfixed your postural coordinates a implicitly egocentric.
-Once you have your data ready you can begin your journey. 
+like a treadmill where your animals are head-fixed your postural coordinates a implicitly egocentric.
 
 ***
 ### Step 1: `vame.init_new_project()`
-VAME starts by initializing  a new project. This will create your a folder with your project name + the current date. Within this folder four subfolder gets created and a _config.yaml_ file. 
+VAME starts by initializing  a new project. This will create a folder with your project name + the current date. Within this folder four sub-folder gets created and a _config.yaml_ file. 
 
 `config = vame.init_new_project(project='Your-VAME-Project', videos=['/directory/to/your/video-1','/directory/to/your/video-2','...'], working_directory='/YOUR/WORKING/DIRECTORY/', videotype='.mp4')`
 
-Once you created your project you can easily find your your config file by specifying the path to it
+Once you created your project you can easily address your config file by specifying the path to it
+
 `config = '/YOUR/WORKING/DIRECTORY/Your-VAME-Project-Apr30-2020/config.yaml'`
 
 The _config.yaml_ file is essential for your VAME project as you can set all the necessary parameter in here. 
 
-Within your project you find a subfolder called _data_ where every video is listed as a folder. Here, you can put your egocentrically aligned pose estimation file for every video. Please make sure its named correctly, i.e. videoname + -PE-seq.npy. Afterwards, you can call the function `vame.create_trainset(config)` which will take your data and creates the trainingset for the recurrent neural network in _"/Your-VAME-Project-Apr30-2020/data/train/..."_
+Within your project you find a sub-folder called _data_. Here, you can put your egocentrically aligned pose estimation file for every video within its folder. Please make sure its named correctly, e.g. videoname-PE-seq.npy. Afterwards, you can call the function `vame.create_trainset(config)` which will create the training set for the recurrent neural network in _"/Your-VAME-Project-Apr30-2020/data/train/..."_
 ***
 ### Step 2: `vame.rnn_model()`
 With your new project and your pose estimation data egocentrically aligned you can start training your recurrent neural network. 
