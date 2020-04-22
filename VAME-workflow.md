@@ -38,7 +38,7 @@ Once you figured out the number of signals and the time window, please specify t
 
 **time_window**: 30
 
-The other variable should for the moment stay like they are and we will discuss the fine tuning of the model in another page.
+The other variable should for the moment stay like they are. If you want to fine-tune your model you can find more information [here](https://github.com/LINCellularNeuroscience/VAME/wiki/Fine-tuning-VAME).
 
 NOTE: This step requires that you have your GPU ready and working. If VAME can not find a GPU it will write an error message. 
 ***
