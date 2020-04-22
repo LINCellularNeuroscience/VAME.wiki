@@ -24,13 +24,13 @@ The _config.yaml_ file is essential for your VAME project as you can set all the
 Within your project you find a sub-folder called _data_. Here, you can put your egocentrically aligned pose estimation file for every video within its folder. Please make sure its named correctly, e.g. videoname-PE-seq.npy. Afterwards, you can call the function `vame.create_trainset(config)` which will create the training set for the recurrent neural network in _"/Your-VAME-Project-Apr30-2020/data/train/..."_
 ***
 ### Step 2: `vame.rnn_model()`
-With your new project and your pose estimation data egocentrically aligned you can start training your recurrent neural network. 
+Now you can start training your recurrent neural network. 
 
 `vame.rnn_model(config, model_name='VAME', pretrained_weights=False, pretrained_model=None)`
 
-For this step you need to make sure how many input signals you have, i.e. how many virtual marker did you place on the animal. As an example, if you observe a mouse and have only markers at the nose, back and trailroot, you end up with six signals (x-,y-coordinates). Note, the better your virtual markers are learned the better results VAME will get you. It can however cope with some noise in your data. 
+For this step you need to make sure how many input signals you have, i.e. how many virtual marker did you place on the animal. As an example, if you observe a mouse and have only markers at the nose, back and trail-root, you end up with six signals (x-,y-coordinates). Note, the better your virtual markers are learned the better results VAME will get you. It can, however, cope with some noise in your data. 
 
-Another important variabale is the time window from which VAME should make predictions about the state of the animal. Our camera was shooting with 60 frames per second and we choose the time window to be 30 time steps wide to infer the behavioral state from half a second of data. If you choose the time window to big, the RNN might have troubles with finding a good latent representation. The same goes for too short time windows. For now, we recommend a number between 20 and 40 time steps.
+Another important variable is the time window size from which VAME should make predictions about the behavioral state of the animal. Our camera was shooting with 60 frames per second and we choose the time window to be 30 time steps wide to infer the behavioral state from half a second of data. If you choose the time window too big, the RNN might have troubles with finding a good latent representation. The same goes for too short time windows. For now, we recommend a number between 20 and 40 time steps.
 
 Once you figured out the number of signals and the time window, please specify this in your _config.yaml_:
 
